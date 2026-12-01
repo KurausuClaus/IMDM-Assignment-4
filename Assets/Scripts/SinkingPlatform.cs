@@ -2,15 +2,25 @@ using UnityEngine;
 
 public class SinkingPlatform : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float speed = 3f;
+    public float distance = 300f;
+
+    private Vector3 startPosition;
+    private Vector3 endPosition;
+
     void Start()
     {
-        
+        startPosition = transform.position;
+
+        endPosition = startPosition + new Vector3(0, -distance, 0);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        transform.position = Vector3.MoveTowards(
+            transform.position,
+            endPosition,
+            speed * Time.deltaTime
+        );
     }
 }
