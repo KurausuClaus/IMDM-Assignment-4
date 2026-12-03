@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d50d3439dee53ce40bb1af02e3e17678, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicLevelManager
-  levelData: {fileID: 0}
+  levelData: {fileID: 11400000, guid: 8c7fa2dc0e61bfd4297bec2f11e12f76, type: 2}
   startDelay: 3
 --- !u!82 &65989507
 AudioSource:
@@ -178,7 +178,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -509,8 +509,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50523326dfc0f7f479b4d197c3320a30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WallScheduler
-  musicManager: {fileID: 0}
-  hitPoint: {fileID: 0}
+  musicManager: {fileID: 65989506}
+  hitPoint: {fileID: 1902236761}
   spawnDistance: 30
   exitDistance: 15
 --- !u!1 &1776667315
