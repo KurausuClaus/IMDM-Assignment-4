@@ -88,22 +88,17 @@ public class MandatoryTarget : MonoBehaviour
             );
 
     public bool CheckDeadline(double time)
-    {
-        if (wasShot ||
-            !required ||
-            !wall ||
-            !wall.Initialized ||
-            time < Deadline)
-        {
-            return false;
-        }
+{
+    if (wasShot || !required || !wall || !wall.Initialized || time < Deadline)
+        return false;
 
-        HideRing();
+    // Ignore missed mandatory targets in debug mode.
+    if (wall.Manager.DebugMode)
+        return false;
 
-        wall.Manager.Fail();
-
-        return true;
-    }
+    wall.Manager.Fail();
+    return true;
+}
 
     public void RegisterHit()
     {

@@ -147,4 +147,16 @@ public class MusicLevelManager : MonoBehaviour
     {
         SceneManager.LoadScene(sceneName);
     }
+
+    public bool DebugMode
+{
+    get
+    {
+#if UNITY_EDITOR
+        return useDebugStart;
+#else
+        return false;
+#endif
+    }
+}
 }

@@ -72,7 +72,7 @@ MonoBehaviour:
     direction: 0
     arrivalTime: 24.045
     travelTime: 3
-    horizontalOffset: -0
+    horizontalOffset: 0.8
     verticalOffset: 0
   - wallPrefab: {fileID: 8385536564468855633, guid: 1678075da47a0ec4c9cced42fa270921, type: 3}
     direction: 0
@@ -480,134 +480,134 @@ MonoBehaviour:
     direction: 0
     arrivalTime: 15.651613
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 2.9805152
+    verticalOffset: 5.9074063
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 16.050085
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -3.0277512
+    verticalOffset: 6.0925903
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 16.707829
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 1.0092499
+    verticalOffset: 6.0185175
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 17.139643
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -0.9998036
+    verticalOffset: 6.0185175
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 17.759542
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 5.990947
+    verticalOffset: 4.018514
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 18.20884
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 2.0295217
+    verticalOffset: 3.129625
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 18.67147
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 1.4627041
+    verticalOffset: 5.018514
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 18.850254
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 0.61877525
+    verticalOffset: 7.685184
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 19.030138
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -0.011021645
+    verticalOffset: 8.98148
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 19.222078
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -0.60932946
+    verticalOffset: 7.759257
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 19.440187
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -1.333596
+    verticalOffset: 4.981479
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 20.022802
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 6.0035424
+    verticalOffset: 3.9814792
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 20.497831
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 1.9917338
+    verticalOffset: 4.018514
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 21.135187
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -1.9948832
+    verticalOffset: 3.9814792
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 21.63902
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -3.9787447
+    verticalOffset: 3.9444444
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 22.240162
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -2.8577058
+    verticalOffset: 4.0555553
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 22.687138
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -1.4091717
+    verticalOffset: 4.0555553
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 23.14128
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -0.72899055
+    verticalOffset: 3.2407362
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 23.344011
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -0.11808757
+    verticalOffset: 5.351847
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 23.51978
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 0.6313716
+    verticalOffset: 7.1296287
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 23.715899
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 1.3493406
+    verticalOffset: 4.8333335
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 23.92734
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 1.6453451
+    verticalOffset: 3.6851807
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 40.48518
@@ -678,8 +678,8 @@ MonoBehaviour:
     direction: 0
     arrivalTime: 52.520184
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: 1.9948746
+    verticalOffset: 4.981479
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 54.177734
@@ -822,8 +822,8 @@ MonoBehaviour:
     direction: 0
     arrivalTime: 72.803795
     travelTime: 2.5
-    horizontalOffset: -0
-    verticalOffset: 2
+    horizontalOffset: -0.028361324
+    verticalOffset: 2.3148127
   - wallPrefab: {fileID: 4408027446186775940, guid: 23f7619211efac8488fde49dcfbe7e21, type: 3}
     direction: 0
     arrivalTime: 73.68415
@@ -1052,3 +1052,15 @@ MonoBehaviour:
     travelTime: 2.5
     horizontalOffset: -3.9967506
     verticalOffset: 6.888889
+  - wallPrefab: {fileID: 7038904088890528021, guid: 9234ce11f6e786e41a7a7c8b231a7995, type: 3}
+    direction: 0
+    arrivalTime: 38.53877
+    travelTime: 3
+    horizontalOffset: -0
+    verticalOffset: 0
+  - wallPrefab: {fileID: 7038904088890528021, guid: 9234ce11f6e786e41a7a7c8b231a7995, type: 3}
+    direction: 0
+    arrivalTime: 40.103706
+    travelTime: 3
+    horizontalOffset: -0
+    verticalOffset: 0
