@@ -12,21 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 869336d96db8cfb4fb708db881a9f208, type: 3}
   m_Name: NewMusicLevel
   m_EditorClassIdentifier: Assembly-CSharp::MusicLevelData
-  song: {fileID: 0}
+  song: {fileID: 8300000, guid: d3f15c02b3c41f04a9dc6d99d4843dca, type: 3}
   walls:
   - wallPrefab: {fileID: 611363130014655294, guid: 32c81f5b490ad5c4a868055247d1c2d0, type: 3}
     direction: 0
-    arrivalTime: 5
+    arrivalTime: 0.42857143
     travelTime: 3
+    horizontalOffset: 0
+    verticalOffset: 0
   - wallPrefab: {fileID: 611363130014655294, guid: 32c81f5b490ad5c4a868055247d1c2d0, type: 3}
     direction: 1
-    arrivalTime: 8
+    arrivalTime: 0.42857143
     travelTime: 3
-  - wallPrefab: {fileID: 611363130014655294, guid: 32c81f5b490ad5c4a868055247d1c2d0, type: 3}
-    direction: 2
-    arrivalTime: 11
-    travelTime: 3
-  - wallPrefab: {fileID: 611363130014655294, guid: 32c81f5b490ad5c4a868055247d1c2d0, type: 3}
-    direction: 3
-    arrivalTime: 14
-    travelTime: 3
+    horizontalOffset: 0
+    verticalOffset: 0

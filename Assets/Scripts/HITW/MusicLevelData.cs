@@ -12,14 +12,16 @@ public enum WallDirection
 public class WallEvent
 {
     public GameObject wallPrefab;
-
     public WallDirection direction;
 
-    [Min(0f)]
-    public float arrivalTime = 5f;
+    [Min(0)]
+    public float arrivalTime = 5;
 
-    [Min(0.01f)]
-    public float travelTime = 3f;
+    [Min(.01f)]
+    public float travelTime = 3;
+
+    public float horizontalOffset;
+    public float verticalOffset;
 }
 
 [CreateAssetMenu(
@@ -28,6 +30,5 @@ public class WallEvent
 public class MusicLevelData : ScriptableObject
 {
     public AudioClip song;
-
-    public WallEvent[] walls;
+    public WallEvent[] walls = new WallEvent[0];
 }

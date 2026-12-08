@@ -3,19 +3,24 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class MusicWall : MonoBehaviour
 {
-    private MusicLevelManager musicManager;
+    private MusicLevelManager manager;
     private Rigidbody rb;
 
     private Vector3 startPosition;
     private Vector3 hitPosition;
     private Vector3 endPosition;
 
-    private double arrivalTime;
     private double spawnTime;
+    private double arrivalTime;
     private double travelTime;
     private double endTime;
 
     private bool initialized;
+
+    public double ArrivalTime => arrivalTime;
+    public double EndTime => endTime;
+    public MusicLevelManager Manager => manager;
+    public bool Initialized => initialized;
 
     void Awake()
     {
@@ -26,72 +31,49 @@ public class MusicWall : MonoBehaviour
     }
 
     public void Initialize(
-        MusicLevelManager manager,
+        MusicLevelManager m,
         Vector3 start,
         Vector3 hit,
         Vector3 end,
         float arrival,
         float duration)
     {
-        musicManager = manager;
+        manager = m;
 
         startPosition = start;
         hitPosition = hit;
         endPosition = end;
 
         arrivalTime = arrival;
-        travelTime = Mathf.Max(0.01f, duration);
+        travelTime = Mathf.Max(.01f, duration);
         spawnTime = arrivalTime - travelTime;
 
-        // Calculate the speed needed to reach the hit point.
-        float distance = Vector3.Distance(
-            startPosition, hitPosition
-        );
-
-        double speed = distance / travelTime;
+        double speed =
+            Vector3.Distance(start, hit) / travelTime;
 
         if (speed <= 0)
         {
-            Debug.LogError("Wall has an invalid travel path!");
+            Debug.LogError("Invalid obstacle path", this);
             Destroy(gameObject);
             return;
         }
 
-        // Continue past the player at the same speed.
-        float exitDistance = Vector3.Distance(
-            hitPosition, endPosition
-        );
-
-        endTime = arrivalTime + exitDistance / speed;
+        endTime = arrivalTime +
+            Vector3.Distance(hit, end) / speed;
 
         initialized = true;
 
-        // Immediately synchronize the wall with the song.
-        rb.position = CalculatePosition(musicManager.SongTime);
+        manager.ObstacleAdded();
+
+        rb.position = PositionAt(manager.SongTime);
     }
 
-    void FixedUpdate()
+    private Vector3 PositionAt(double t)
     {
-        if (!initialized)
-            return;
-
-        double songTime = musicManager.SongTime;
-
-        if (songTime >= endTime)
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        rb.MovePosition(CalculatePosition(songTime));
-    }
-
-    private Vector3 CalculatePosition(double songTime)
-    {
-        if (songTime <= arrivalTime)
+        if (t <= arrivalTime)
         {
             float progress = (float)(
-                (songTime - spawnTime) / travelTime
+                (t - spawnTime) / travelTime
             );
 
             return Vector3.Lerp(
@@ -100,18 +82,48 @@ public class MusicWall : MonoBehaviour
                 progress
             );
         }
-        else
-        {
-            float progress = (float)(
-                (songTime - arrivalTime) /
-                (endTime - arrivalTime)
-            );
 
-            return Vector3.Lerp(
-                hitPosition,
-                endPosition,
-                progress
-            );
+        float exitProgress = (float)(
+            (t - arrivalTime) /
+            System.Math.Max(.0001, endTime - arrivalTime)
+        );
+
+        return Vector3.Lerp(
+            hitPosition,
+            endPosition,
+            exitProgress
+        );
+    }
+
+    void FixedUpdate()
+    {
+        if (!initialized || manager.Ended)
+            return;
+
+        double t = manager.SongTime;
+
+        // Check all mandatory targets, including disabled children.
+        foreach (var target in
+            GetComponentsInChildren<MandatoryTarget>(true))
+        {
+            if (target.CheckDeadline(t))
+                return;
+        }
+
+        if (t >= endTime)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        rb.MovePosition(PositionAt(t));
+    }
+
+    void OnDestroy()
+    {
+        if (initialized && manager)
+        {
+            manager.ObstacleRemoved();
         }
     }
 }

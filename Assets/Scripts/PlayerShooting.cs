@@ -1,19 +1,6 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
-/// Handles hitscan shooting from the player's camera.
-///
-/// When the Shoot action is pressed:
-/// 1. Create a ray originating from the camera.
-/// 2. Cast it forward up to the maximum shooting distance.
-/// 3. Check whether it intersects a Collider.
-/// 4. Determine whether the object is a target.
-/// 5. Activate the target if applicable.
-///
-/// No physical projectile is created.
-/// </summary>
 public class PlayerShooting : MonoBehaviour
 {
     // =====================================================
@@ -66,7 +53,6 @@ public class PlayerShooting : MonoBehaviour
         if (Cursor.lockState != CursorLockMode.Locked)
             return;
 
-        // Detect a new press of the shooting button.
         if (shootAction.action.WasPressedThisFrame())
         {
             Shoot();
@@ -78,36 +64,53 @@ public class PlayerShooting : MonoBehaviour
     // SHOOTING LOGIC
     // =====================================================
 
-    /// <summary>
-    /// Casts a ray forward from the camera and checks
-    /// whether it collides with an object.
-    /// </summary>
     private void Shoot()
     {
-        // Create a ray using the camera's position
-        // and forward-facing direction.
+        // Create a ray from the player's camera.
         Ray ray = new Ray(
             playerCamera.transform.position,
             playerCamera.transform.forward
         );
 
-        // Attempt to find the first Collider along the ray.
-        bool didHit = Physics.Raycast(
+        // Detect all colliders, including triggers.
+        RaycastHit[] hits = Physics.RaycastAll(
             ray,
-            out RaycastHit hit,
             shootingRange,
             Physics.DefaultRaycastLayers,
-            QueryTriggerInteraction.Ignore
+            QueryTriggerInteraction.Collide
         );
 
-        if (didHit)
+        // Process hits from nearest to farthest.
+        System.Array.Sort(
+            hits,
+            (a, b) => a.distance.CompareTo(b.distance)
+        );
+
+        foreach (RaycastHit hit in hits)
         {
-            // Report which object was hit.
+            // Check for both types of targets.
+            MandatoryTarget mandatory =
+                hit.collider.GetComponentInParent<MandatoryTarget>();
+
+            Target target =
+                hit.collider.GetComponentInParent<Target>();
+
+            bool isNormalTarget =
+                target != null && target.CompareTag("Target");
+
+            // Ignore triggers that are not shootable targets.
+            if (hit.collider.isTrigger &&
+                mandatory == null &&
+                !isNormalTarget)
+            {
+                continue;
+            }
+
+            // Report the object that was hit.
             Debug.Log(
                 $"Hit: {hit.collider.gameObject.name}"
             );
 
-            // Show the ray in the Scene view.
             Debug.DrawRay(
                 ray.origin,
                 ray.direction * hit.distance,
@@ -117,33 +120,38 @@ public class PlayerShooting : MonoBehaviour
 
 
             // =================================================
-            // TARGET DETECTION
+            // MANDATORY TARGET DETECTION
             // =================================================
 
-            // Find the Target component on the hit object
-            // or one of its parent objects.
-            Target target = hit.collider.GetComponentInParent<Target>();
+            if (mandatory != null)
+            {
+                mandatory.RegisterHit();
+                return;
+            }
 
-            // Only activate objects that have both:
-            // 1. A Target component.
-            // 2. The "Target" tag.
-            if (target != null && target.CompareTag("Target"))
+
+            // =================================================
+            // NORMAL TARGET DETECTION
+            // =================================================
+
+            if (isNormalTarget)
             {
                 target.Hit();
+                return;
             }
-        }
-        else
-        {
-            // Report a missed shot.
-            Debug.Log("Shot missed!");
 
-            // Show the ray in the Scene view.
-            Debug.DrawRay(
-                ray.origin,
-                ray.direction * shootingRange,
-                Color.red,
-                1f
-            );
+            // A solid, non-target collider blocks the shot.
+            return;
         }
+
+        // No valid collider was hit.
+        Debug.Log("Shot missed!");
+
+        Debug.DrawRay(
+            ray.origin,
+            ray.direction * shootingRange,
+            Color.red,
+            1f
+        );
     }
 }

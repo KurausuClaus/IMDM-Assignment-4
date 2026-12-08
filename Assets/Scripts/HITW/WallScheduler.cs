@@ -4,128 +4,154 @@ using System.Collections.Generic;
 public class WallScheduler : MonoBehaviour
 {
     public MusicLevelManager musicManager;
-
     public Transform hitPoint;
 
-    [Min(0.01f)]
-    public float spawnDistance = 30f;
+    [Min(.01f)]
+    public float spawnDistance = 30;
 
-    [Min(0.01f)]
-    public float exitDistance = 15f;
+    [Min(.01f)]
+    public float exitDistance = 15;
 
-    private List<WallEvent> walls;
-    private int nextWallIndex = 0;
+    private readonly List<WallEvent> walls =
+        new List<WallEvent>();
+
+    private int nextWallIndex;
 
     void Start()
     {
-        if (musicManager == null ||
-            musicManager.levelData == null ||
-            hitPoint == null)
+        if (!musicManager ||
+            !musicManager.levelData ||
+            !hitPoint)
         {
-            Debug.LogError("WallScheduler is missing references!");
+            Debug.LogError(
+                "WallScheduler missing references",
+                this
+            );
+
             enabled = false;
             return;
         }
 
-        walls = new List<WallEvent>(
-            musicManager.levelData.walls
-        );
-
-        // Sort walls by their calculated spawn times.
-        walls.Sort((a, b) =>
+        foreach (
+            var w in musicManager.levelData.walls
+            ?? new WallEvent[0]
+        )
         {
-            float spawnA = a.arrivalTime - a.travelTime;
-            float spawnB = b.arrivalTime - b.travelTime;
+            if (w != null)
+                walls.Add(w);
+        }
 
-            return spawnA.CompareTo(spawnB);
-        });
+        walls.Sort(
+            (a, b) => SpawnTime(a).CompareTo(SpawnTime(b))
+        );
+    }
+
+    static double SpawnTime(WallEvent w)
+    {
+        return w.arrivalTime -
+            Mathf.Max(.01f, w.travelTime);
     }
 
     void Update()
     {
-        if (!musicManager.Initialized)
-            return;
-
-        double songTime = musicManager.SongTime;
-
-        while (nextWallIndex < walls.Count)
+        if (!musicManager.Initialized ||
+            musicManager.Ended)
         {
-            WallEvent wall = walls[nextWallIndex];
+            return;
+        }
 
-            float spawnTime =
-                wall.arrivalTime - wall.travelTime;
-
-            if (songTime < spawnTime)
-                break;
-
-            SpawnWall(wall);
+        while (
+            nextWallIndex < walls.Count &&
+            musicManager.SongTime >=
+                SpawnTime(walls[nextWallIndex])
+        )
+        {
+            WallEvent w = walls[nextWallIndex];
 
             nextWallIndex++;
+
+            // Skip obstacles that have already passed
+            // the arena before the debug starting time.
+            if (musicManager.StartOffset > 0f &&
+                w.arrivalTime <= musicManager.StartOffset)
+            {
+                continue;
+            }
+
+            SpawnWall(w);
         }
+
+        musicManager.CheckVictory(
+            nextWallIndex == walls.Count
+        );
     }
 
-    private Vector3 GetDirection(WallDirection direction)
+    void SpawnWall(WallEvent w)
     {
-        switch (direction)
+        if (!w.wallPrefab ||
+            !w.wallPrefab.GetComponent<MusicWall>())
         {
-            case WallDirection.North:
-                return Vector3.forward;
+            Debug.LogError(
+                "Missing prefab or root MusicWall",
+                this
+            );
 
-            case WallDirection.East:
-                return Vector3.right;
-
-            case WallDirection.South:
-                return Vector3.back;
-
-            case WallDirection.West:
-                return Vector3.left;
-
-            default:
-                return Vector3.forward;
-        }
-    }
-
-    private void SpawnWall(WallEvent wallEvent)
-    {
-        if (wallEvent.wallPrefab == null)
-        {
-            Debug.LogWarning("Wall event has no prefab!");
             return;
         }
 
-        // Direction from the platform toward the spawn point.
-        Vector3 direction = GetDirection(wallEvent.direction);
+        Vector3 direction;
 
-        Vector3 hit = hitPoint.position;
+        switch (w.direction)
+        {
+            case WallDirection.East:
+                direction = Vector3.right;
+                break;
 
-        Vector3 start = hit + direction * spawnDistance;
-        Vector3 end = hit - direction * exitDistance;
+            case WallDirection.South:
+                direction = Vector3.back;
+                break;
 
-        // Rotate the wall to face toward the platform.
-        Quaternion rotation = Quaternion.LookRotation(-direction);
+            case WallDirection.West:
+                direction = Vector3.left;
+                break;
 
-        GameObject wallObject = Instantiate(
-            wallEvent.wallPrefab,
+            default:
+                direction = Vector3.forward;
+                break;
+        }
+
+        Quaternion rotation =
+            Quaternion.LookRotation(-direction);
+
+        Vector3 hit =
+            hitPoint.position +
+            rotation * new Vector3(
+                w.horizontalOffset,
+                w.verticalOffset,
+                0
+            );
+
+        Vector3 start =
+            hit + direction *
+            Mathf.Max(.01f, spawnDistance);
+
+        Vector3 end =
+            hit - direction *
+            Mathf.Max(.01f, exitDistance);
+
+        var obj = Instantiate(
+            w.wallPrefab,
             start,
             rotation
         );
 
-        MusicWall wall = wallObject.GetComponent<MusicWall>();
-
-        if (wall == null)
-        {
-            Debug.LogError("Prefab is missing MusicWall!");
-            Destroy(wallObject);
-            return;
-        }
-
-        wall.Initialize(
+        obj.GetComponent<MusicWall>().Initialize(
             musicManager,
             start,
             hit,
             end,
-            wallEvent.arrivalTime,
-            wallEvent.travelTime
+            w.arrivalTime,
+            w.travelTime
         );
     }
 }
