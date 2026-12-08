@@ -5,6 +5,7 @@ public class TriggeredPlatform : MonoBehaviour
 {
     public float speed = 3f;
     public float distance = 10f;
+    public Vector3 direction; 
 
     private Vector3 startPosition;
     private Vector3 endPosition;
@@ -16,9 +17,9 @@ public class TriggeredPlatform : MonoBehaviour
         startPosition = transform.position;
 
         // Move sideways to the left
-        endPosition = startPosition + new Vector3(-distance, 0, 0);
+        endPosition = startPosition + direction;
     }
-
+    
     void Update()
     {
         if (isMoving)
