@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3919463528231070742}
   - component: {fileID: 878165118079509201}
   - component: {fileID: 4497180757125973653}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 1009876602199411179}
   - component: {fileID: 3070999787140907603}
   - component: {fileID: 661321709829513224}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: DestructibleWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -199,7 +199,7 @@ GameObject:
   - component: {fileID: 8979956402514168593}
   - component: {fileID: 3837905648365497972}
   - component: {fileID: 7018390693678340248}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Switch
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6915890458099075864}
   - component: {fileID: 8846353849763532743}
   - component: {fileID: 6524025990221243856}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 3562761423394896273}
   - component: {fileID: 2220309842132555577}
   - component: {fileID: 2131213114367460187}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LockedGate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 2254804381235674948}
   - component: {fileID: 5290806257361664441}
   - component: {fileID: 1409953790925903209}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ GameObject:
   - component: {fileID: 7856356066906730347}
   - component: {fileID: 6354384569808617854}
   - component: {fileID: 4569535856928321175}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}

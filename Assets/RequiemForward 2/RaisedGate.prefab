@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4296691764937541067}
   - component: {fileID: 9212307766781957984}
   - component: {fileID: 6652796127599894536}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 1352799815691544703}
   - component: {fileID: 6208358524695172520}
   - component: {fileID: 8376553711354081296}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RaisedGate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 4243263430720033641}
   - component: {fileID: 1121854223083070470}
   - component: {fileID: 8840162861129938735}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ GameObject:
   - component: {fileID: 7517882230619177251}
   - component: {fileID: 4467381413039505111}
   - component: {fileID: 1724090614606227072}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -424,7 +424,7 @@ GameObject:
   - component: {fileID: 4380283905253562757}
   - component: {fileID: 7323250637376407824}
   - component: {fileID: 8821237491893635578}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lintel
   m_TagString: Untagged
   m_Icon: {fileID: 0}

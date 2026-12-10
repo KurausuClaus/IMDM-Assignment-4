@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7275155005791228803}
   - component: {fileID: 2712225606790432416}
   - component: {fileID: 1407099844704130914}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: DoubleHurdle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 3071206173945636185}
   - component: {fileID: 1335478552995786457}
   - component: {fileID: 5104815903864662122}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: First
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,7 +198,7 @@ GameObject:
   - component: {fileID: 2996104817744055488}
   - component: {fileID: 7228701981295081703}
   - component: {fileID: 2104694776246100309}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Second
   m_TagString: Untagged
   m_Icon: {fileID: 0}

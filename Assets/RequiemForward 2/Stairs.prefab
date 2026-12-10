@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5631078520179032548}
   - component: {fileID: 7982873976587878319}
   - component: {fileID: 5736744939711970966}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Stairs
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -88,7 +88,7 @@ GameObject:
   - component: {fileID: 2152428611109715073}
   - component: {fileID: 8316562722190838588}
   - component: {fileID: 8284112021831653845}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Final
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -200,7 +200,7 @@ GameObject:
   - component: {fileID: 6494793453927317476}
   - component: {fileID: 2771307871170374087}
   - component: {fileID: 2527191418322082093}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Step3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ GameObject:
   - component: {fileID: 4350294622195138974}
   - component: {fileID: 1364301329306234348}
   - component: {fileID: 7328113475478338168}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Step2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -424,7 +424,7 @@ GameObject:
   - component: {fileID: 8456682170995116380}
   - component: {fileID: 5684970494850393154}
   - component: {fileID: 7797782386927889655}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Step1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

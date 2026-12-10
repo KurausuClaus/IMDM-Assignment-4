@@ -17,6 +17,8 @@ public class PlayerShooting : MonoBehaviour
     [Tooltip("Camera from which shots originate.")]
     private Camera playerCamera;
 
+    public LayerMask shootableLayers = ~0;
+
 
     // =====================================================
     // INPUT SETTINGS
@@ -76,7 +78,7 @@ public class PlayerShooting : MonoBehaviour
         RaycastHit[] hits = Physics.RaycastAll(
             ray,
             shootingRange,
-            Physics.DefaultRaycastLayers,
+            shootableLayers,
             QueryTriggerInteraction.Collide
         );
 

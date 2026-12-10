@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6555615972509935193}
   - component: {fileID: 1501748738816553914}
   - component: {fileID: 8949709557179844253}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ceiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 5339081206103659176}
   - component: {fileID: 3259013683423658285}
   - component: {fileID: 2150936516344113372}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: LowCeiling
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3972661994172714671}
   - component: {fileID: 2140712570580008959}
   - component: {fileID: 1540619137531194756}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 6918770378300708222}
   - component: {fileID: 2364103810321809463}
   - component: {fileID: 1292039492713687156}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Doorway
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -199,7 +199,7 @@ GameObject:
   - component: {fileID: 8448454948836663738}
   - component: {fileID: 3426605869076987249}
   - component: {fileID: 661576047389971014}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lintel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -311,7 +311,7 @@ GameObject:
   - component: {fileID: 4320013576768128904}
   - component: {fileID: 7937050655592431475}
   - component: {fileID: 9197354503041106955}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}

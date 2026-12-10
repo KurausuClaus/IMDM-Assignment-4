@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1382374716543438312}
   - component: {fileID: 5527048688558793340}
   - component: {fileID: 4855827950390213250}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pillar2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 5679859009573694758}
   - component: {fileID: 6685553506163135556}
   - component: {fileID: 6664917192600978539}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pillar0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 4812137683039354363}
   - component: {fileID: 7516224589504425706}
   - component: {fileID: 473368393359728647}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pillar1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -348,7 +348,7 @@ GameObject:
   - component: {fileID: 7869352247503848891}
   - component: {fileID: 1196241832441768979}
   - component: {fileID: 1234792056868330775}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pillar3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -459,7 +459,7 @@ GameObject:
   - component: {fileID: 3733659127802042587}
   - component: {fileID: 5995723545845224918}
   - component: {fileID: 7967677813794595336}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ThreeGate
   m_TagString: Untagged
   m_Icon: {fileID: 0}

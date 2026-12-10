@@ -703,6 +703,72 @@ public class TargetChartEditor : EditorWindow
         Save("Nudge obstacles", list);
     }
 
+    void SnapSelectedToHalfBeat()
+    {
+        if (selected.Count == 0)
+            return;
+
+        var list = (WallEvent[])Events.Clone();
+
+        double step = Step;
+        double offset = beatOffset;
+
+        int snapped = 0;
+        int skipped = 0;
+
+        foreach (int i in selected)
+        {
+            if (i < 0 ||
+                i >= list.Length ||
+                list[i] == null ||
+                !list[i].wallPrefab)
+            {
+                skipped++;
+                continue;
+            }
+
+            var w = Copy(list[i]);
+
+            float lead = EventLead(w);
+            double maxTime = (double)Length - lead;
+
+            // Find the first and last grid points within the song.
+            double first = Math.Ceiling(-offset / step);
+            double last = Math.Floor((maxTime - offset) / step);
+
+            if (first > last)
+            {
+                skipped++;
+                continue;
+            }
+
+            // Snap each event independently, regardless of the snap toggle.
+            double index = Math.Round(
+                ((double)EventTime(w) - offset) / step
+            );
+
+            index = Math.Max(first, Math.Min(last, index));
+
+            float snappedTime = (float)(offset + index * step);
+
+            // Targets use intended shooting time; walls use arrival time.
+            w.arrivalTime = ClampEventTime(snappedTime, w) + lead;
+
+            list[i] = w;
+            snapped++;
+        }
+
+        if (snapped > 0)
+            Save("Snap selected to half-beat", list);
+
+        status = "Snapped " + snapped + " selected obstacles to half-beats.";
+
+        if (skipped > 0)
+            status += " Skipped " + skipped + " invalid or out-of-range obstacles.";
+
+        Repaint();
+    }
+
     // =====================================================
     // COPY AND PASTE
     // =====================================================
@@ -1947,6 +2013,12 @@ public class TargetChartEditor : EditorWindow
 
             if (GUILayout.Button("+1/2 beat"))
                 Nudge(Step);
+        }
+
+        using (new EditorGUI.DisabledScope(selected.Count == 0))
+        {
+            if (GUILayout.Button("Snap selected to nearest 1/2 beat"))
+                SnapSelectedToHalfBeat();
         }
 
         using (new EditorGUILayout.HorizontalScope())

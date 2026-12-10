@@ -350,6 +350,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerShooting
   shootingRange: 100
   playerCamera: {fileID: 3393341529322239928}
+  shootableLayers:
+    serializedVersion: 2
+    m_Bits: 55
   shootAction: {fileID: 5761776601588271324, guid: 8debb1b6bdb816e4e9052c909a7878a6, type: 3}
 --- !u!114 &1124575270286057229
 MonoBehaviour:

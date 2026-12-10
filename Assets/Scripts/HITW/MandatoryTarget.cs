@@ -115,6 +115,18 @@ public class MandatoryTarget : MonoBehaviour
 
         wasShot = true;
 
+        MusicScore score =
+    wall.Manager.GetComponent<MusicScore>();
+
+        if (score != null)
+        {
+            score.RegisterHit(
+                wall.Manager.SongTime,
+                wall.ArrivalTime - intendedShotLeadTime,
+                ringDuration
+            );
+        }
+
         HideRing();
 
         if (deactivateOnHit != null)

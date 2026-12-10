@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1346529014776145259}
   - component: {fileID: 8097293142431581567}
   - component: {fileID: 6358125244111563048}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pillar1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 6106816595337754277}
   - component: {fileID: 2676312011751869789}
   - component: {fileID: 8839202042256228994}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pillar2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 7723698448286778416}
   - component: {fileID: 5452605186181588512}
   - component: {fileID: 9053216797392771126}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pillar0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -347,7 +347,7 @@ GameObject:
   - component: {fileID: 6977286015254362199}
   - component: {fileID: 1433589069524996461}
   - component: {fileID: 583283896817002249}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TwinGate
   m_TagString: Untagged
   m_Icon: {fileID: 0}

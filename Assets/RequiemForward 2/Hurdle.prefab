@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 157842390524198708}
   - component: {fileID: 8730665512036777423}
   - component: {fileID: 3830013948674203691}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hurdle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ GameObject:
   - component: {fileID: 3338803598515289326}
   - component: {fileID: 6275790715894166820}
   - component: {fileID: 5855976494042113682}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hurdle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
